@@ -29,3 +29,6 @@ const brandImages: Record<string, string> = {
 export function getProductImage(brand: string, model: string) {
   return modelImages[model.trim().toLowerCase()] ?? brandImages[brand.trim().toLowerCase()];
 }
+
+// Image for the home page (Cloudinary CDN)
+export const HOME_IMAGE = "https://res.cloudinary.com/y4hzwztg/image/upload/v1795022361/pexels-karola-g-5632382.jpg";
