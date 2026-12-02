@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    // allow images from the Cloudinary CDN
+    remotePatterns: [
+      { protocol: "https", hostname: "res.cloudinary.com", pathname: "/y4hzwztg/**" },
+    ],
+  },
 };
 
 export default nextConfig;

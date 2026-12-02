@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
+import { getProductImage } from "@/lib/brandImages";
 
 type Product = {
   id: string;
@@ -38,10 +40,24 @@ export default function ProductPage() {
   if (error) return <section className="page"><p className="error">{error}</p></section>;
   if (!product) return <section className="page"><p>Loading...</p></section>;
 
+  const image = getProductImage(product.brand, product.model);
+
   return (
     <section className="page">
       <p className="eyebrow">{product.brand}</p>
       <h1>{product.model}</h1>
+
+      {/* Laptop image loaded from the Cloudinary CDN */}
+      {image && (
+        <Image
+          src={image}
+          alt={`${product.brand} ${product.model}`}
+          width={600}
+          height={360}
+          priority
+          style={{ width: "100%", maxWidth: 600, height: "auto", borderRadius: 16 }}
+        />
+      )}
 
       <div className="card">
         <p className="price">€{product.price}</p>
@@ -53,7 +69,7 @@ export default function ProductPage() {
         <button className="btn btnDanger" onClick={handleDelete}>Delete</button>
         <Link className="btn btnSecondary" href="/products/new">+ Add new</Link>
         <Link className="btn btnSecondary" href="/products">Back</Link>
-     </div>
+      </div>
     </section>
   );
 }

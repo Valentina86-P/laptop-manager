@@ -1,5 +1,6 @@
 import { getRedis } from "@/lib/redis";
 
+
 // Read from Redis every time the page loads
 export const dynamic = "force-dynamic";
 

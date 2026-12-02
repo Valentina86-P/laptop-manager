@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { getProductImage } from "@/lib/brandImages";
 
 type Product = { id: string; brand: string; model: string; price: number };
 
@@ -35,13 +37,25 @@ export default function ProductsPage() {
       <div className="productGrid">
   {products.map((p) => (
     <Link key={p.id} href={`/products/${p.id}`} className="productCard">
-      <div className="productThumb">💻</div>
-      <div className="productInfo">
-        <span className={`badge badge-${p.brand.toLowerCase()}`}>{p.brand}</span>
-        <h2>{p.model}</h2>
-        <p className="price">€{p.price}</p>
-      </div>
-    </Link>
+  <div className="productThumb">
+    {getProductImage(p.brand, p.model) ? (
+      <Image
+        src={getProductImage(p.brand, p.model)!}
+        alt={`${p.brand} ${p.model}`}
+        width={300}
+        height={180}
+        style={{ objectFit: "contain", width: "100%", height: "100%" }}
+      />
+    ) : (
+      "💻"
+    )}
+  </div>
+  <div className="productInfo">
+    <span className={`badge badge-${p.brand.toLowerCase()}`}>{p.brand}</span>
+    <h2>{p.model}</h2>
+    <p className="price">€{p.price}</p>
+  </div>
+</Link>
   ))}
 </div>
     </section>
